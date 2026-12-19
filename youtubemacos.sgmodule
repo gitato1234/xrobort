@@ -1,4 +1,4 @@
-#!name=YouTube Enhance - iOS + Chrome
+#!name=YouTube Enhance for macos - iOS + Chrome
 #!desc=Maasea 原版 App 脚本 + 网页版实验性 jq 过滤。需要 HTTPS 解密。请停用重复模块。
 #!arguments=屏蔽上传按钮:true,屏蔽选段按钮:true,屏蔽Shorts按钮:false,字幕翻译语言:off,启用调试模式:false
 #!arguments-desc=按钮与调试使用 true 或 false。字幕语言使用 Google Translate 语言代码或 off。参数适用于原版 App 脚本。
