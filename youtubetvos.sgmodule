@@ -1,0 +1,8 @@
+#!name=YouTube tvOS 2 - Unified
+#!desc=实验版。只解密 www.youtube.com 和 youtubei.googleapis.com，仅适用于 JSON 响应。与旧版及其他 YouTube 模块互斥。
+# 保留播放地址、字幕、登录及播放状态。原始视频流走现有分流。
+[Body Rewrite]
+http-response-jq ^https://(www\.youtube\.com|youtubei\.googleapis\.com)/youtubei/v1/(player|next|browse|search|get_watch)/?(\?|$) 'walk(if type=="object" then del(.adPlacements,.playerAds,.adSlots,.adBreakHeartbeatParams) elif type=="array" then map(select(if type=="object" then (.adSlotRenderer//.promotedSparklesRenderer//.tvAdRenderer//.displayAdRenderer//.promotedSparklesWebRenderer//.promotedSparklesTextSearchRenderer//.inFeedAdLayoutRenderer//.videoMastheadAdV3Renderer//.bannerPromoRenderer//.promotedVideoRenderer//.searchPyvRenderer//.compactPromotedVideoRenderer//.richItemRenderer.content.adSlotRenderer//.promotedSparklesRenderer//.tvAdRenderer//false)|not else true end)) else . end)'
+
+[MITM]
+hostname = %APPEND% www.youtube.com, youtubei.googleapis.com
